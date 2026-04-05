@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transplant Allocation System - Dashboard</title>
+    <!-- Bootstrap CSS for simple UI -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { padding-top: 2rem; background-color: #f8f9fa; }
+        .card { box-shadow: 0 4px 6px rgba(0,0,0,0.1); border: none; margin-bottom: 2rem; }
+        .card-header { background-color: #0d6efd; color: white; font-weight: bold; }
+        pre { background-color: #e9ecef; padding: 1rem; border-radius: 5px; }
+    </style>
+</head>
+<body>
+
+<div class="container pb-5">
+    <div class="row mb-4">
+        <div class="col text-center">
+            <h1><i class="fa-solid fa-heart-pulse text-danger"></i> Transplant Allocation Dashboard</h1>
+            <p class="text-muted">Enterprise Administration Interface</p>
+        </div>
+    </div>
+
+    <!-- Alert Box -->
+    <div id="alertBox" class="alert d-none" role="alert"></div>
+
+    <div class="row">
+        <!-- left col -->
+        <div class="col-md-5">
+            <!-- Navigation Tabs -->
+            <ul class="nav nav-tabs mb-3" id="myTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="patient-tab" data-bs-toggle="tab" data-bs-target="#patient" type="button" role="tab">Patients</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="hospital-tab" data-bs-toggle="tab" data-bs-target="#hospital" type="button" role="tab">Hospitals</button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="donor-tab" data-bs-toggle="tab" data-bs-target="#donor" type="button" role="tab">Donors/Organs</button>
+                </li>
+            </ul>
+
+            <div class="tab-content" id="myTabContent">
+                <!-- PATIENT TAB -->
+                <div class="tab-pane fade show active" id="patient" role="tabpanel">
+                    <div class="card">
+                        <div class="card-header"><i class="fa-solid fa-user-plus"></i> Register Patient</div>
+                        <div class="card-body">
+                            <form id="patientForm">
+                                <div class="mb-3">
+                                    <label>ID</label>
+                                    <input type="text" id="pId" class="form-control" required placeholder="P1">
+                                </div>
+                                <div class="mb-3">
+                                    <label>Name</label>
+                                    <input type="text" id="pName" class="form-control" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label>Blood Type</label>
+                                    <select id="pBloodType" class="form-select">
+                                        <option>A+</option><option>A-</option>
+                                        <option>B+</option><option>B-</option>
+                                        <option>AB+</option><option>AB-</option>
+                                        <option>O+</option><option>O-</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label>Region</label>
+                                    <input type="text" id="pRegion" class="form-control" required>
+                                </div>
+                                <div class="mb-3">
+                                    <label>Needed Organ</label>
+                                    <select id="pOrgan" class="form-select">
+                                        <option value="Heart">Heart</option>
+                                        <option value="Liver">Liver</option>
+                                        <option value="Kidney">Kidney</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label>Treating Hospital ID</label>
+                                    <input type="text" id="pHospitalId" class="form-control" required placeholder="H1">
+                                </div>
+                                <div class="mb-3">
+                                    <label>Urgency Score (1-10)</label>
+                                    <input type="number" id="pUrgency" class="form-control" min="1" max="10" required>
+                                </div>
+                                <button type="submit" class="btn btn-primary w-100">Register Waitlist</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header bg-warning text-dark"><i class="fa-solid fa-pencil"></i> Update Urgency</div>
+                        <div class="card-body">
+                            <form id="urgencyForm">
+                                <div class="input-group">
+                                    <input type="text" id="uId" class="form-control" placeholder="Patient ID (e.g., P1)" required>
+                                    <input type="number" id="uScore" class="form-control" placeholder="New Score" min="1" max="10" required>
+                                    <button class="btn btn-warning" type="submit">Update</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HOSPITAL TAB -->
+                <div class="tab-pane fade" id="hospital" role="tabpanel">
+                    <div class="card">
+                        <div class="card-header bg-secondary"><i class="fa-solid fa-hospital"></i> Register Hospital</div>
+                        <div class="card-body">
+                            <form id="hospitalForm">
+                                <div class="mb-3">
+                                    <label>Hospital ID</label>
+                                    <input type="text" id="hId" class="form-control" required placeholder="H1">
+                                </div>
+                                <div class="mb-3">
+                                    <label>Name</label>
+                                    <input type="text" id="hName" class="form-control" required placeholder="National Hospital">
+                                </div>
+                                <div class="mb-3">
+                                    <label>Region</label>
+                                    <input type="text" id="hRegion" class="form-control" required placeholder="North">
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col"><input type="number" step="any" id="hLat" class="form-control" placeholder="Lat (e.g. 45.0)" required></div>
+                                    <div class="col"><input type="number" step="any" id="hLon" class="form-control" placeholder="Lon (e.g. 25.0)" required></div>
+                                </div>
+                                <div class="form-check mb-3">
+                                    <input class="form-check-input" type="checkbox" id="hHasHeliport">
+                                    <label class="form-check-label" for="hHasHeliport">Has Heliport</label>
+                                </div>
+                                <button type="submit" class="btn btn-secondary w-100 mt-3">Register Hospital</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DONOR / ORGAN TAB -->
+                <div class="tab-pane fade" id="donor" role="tabpanel">
+                    <div class="card">
+                        <div class="card-header bg-info text-white"><i class="fa-solid fa-user-plus"></i> Register Donor</div>
+                        <div class="card-body">
+                            <form id="donorForm">
+                                <div class="mb-2"><input type="text" id="dId" class="form-control" required placeholder="Donor ID (D1)"></div>
+                                <div class="mb-2"><input type="text" id="dName" class="form-control" required placeholder="Name"></div>
+                                <div class="mb-2"><select id="dBlood" class="form-select"><option>A+</option><option>O-</option><option>B+</option><option>AB+</option></select></div>
+                                <div class="mb-2"><input type="text" id="dRegion" class="form-control" required placeholder="Region"></div>
+                                <div class="mb-2"><input type="text" id="dCause" class="form-control" required placeholder="Cause of Death"></div>
+                                <button type="submit" class="btn btn-info w-100 text-white">Register Donor</button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-header bg-danger text-white"><i class="fa-solid fa-heart"></i> Extract & Match Organ</div>
+                        <div class="card-body">
+                            <form id="organForm">
+                                <div class="mb-2"><input type="text" id="oId" class="form-control" required placeholder="Organ ID (O1)"></div>
+                                <div class="mb-2"><input type="text" id="oDonorId" class="form-control" required placeholder="Donor ID (D1)"></div>
+                                <div class="mb-2"><input type="text" id="oHospitalId" class="form-control" required placeholder="Origin Hospital (H1)"></div>
+                                <div class="mb-2">
+                                    <select id="oType" class="form-select">
+                                        <option value="Heart">Heart</option>
+                                        <option value="Liver">Liver</option>
+                                        <option value="Kidney">Kidney</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-danger w-100">Extract & Auto-Match Organ</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- right col -->
+        <div class="col-md-7">
+            <div class="card h-100">
+                <div class="card-header bg-success d-flex justify-content-between align-items-center">
+                    <span><i class="fa-solid fa-file-lines"></i> Live System Report</span>
+                    <div>
+                        <button class="btn btn-sm btn-danger me-2" onclick="resetSystem()"><i class="fa-solid fa-trash"></i> Reset Data</button>
+                        <button class="btn btn-sm btn-light" onclick="fetchReport()"><i class="fa-solid fa-rotate-right"></i> Refresh</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <pre id="sysReport" style="height: 100%; min-height: 400px; overflow-y: auto;">Loading...</pre>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    const showAlert = (msg, type='success') => {
+        const a = document.getElementById('alertBox');
+        a.className = `alert alert-${type}`;
+        a.innerText = msg;
+        setTimeout(() => a.classList.add('d-none'), 5000);
+    };
+
+    const fetchReport = async () => {
+        try {
+            document.getElementById('sysReport').innerText = 'Loading...';
+            const res = await fetch('/api/report');
+            const txt = await res.text();
+            document.getElementById('sysReport').innerText = txt;
+        } catch(e) {
+            document.getElementById('sysReport').innerText = 'Failed to load report.';
+        }
+    };
+
+    const resetSystem = async () => {
+        if(!confirm("Are you sure you want to reset all data?")) return;
+        try {
+            const res = await fetch('/api/reset', { method: 'POST' });
+            if(res.ok) { showAlert('System reset successfully!'); fetchReport(); }
+            else { showAlert(await res.text(), 'danger'); }
+        } catch(e) { showAlert(e.message, 'danger'); }
+    };
+
+    document.getElementById('patientForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const payload = {
+            id: document.getElementById('pId').value,
+            name: document.getElementById('pName').value,
+            bloodType: document.getElementById('pBloodType').value,
+            region: document.getElementById('pRegion').value,
+            requiredOrganType: document.getElementById('pOrgan').value,
+            hospitalId: document.getElementById('pHospitalId').value,
+            urgencyScore: parseInt(document.getElementById('pUrgency').value)
+        };
+        try {
+            const res = await fetch('/api/patients', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(payload)
+            });
+            if(res.ok) { showAlert('Patient registered successfully!'); fetchReport(); } 
+            else { showAlert(await res.text(), 'danger'); }
+        } catch(e) { showAlert(e.message, 'danger'); }
+    };
+
+    document.getElementById('urgencyForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const id = document.getElementById('uId').value;
+        const score = parseInt(document.getElementById('uScore').value);
+        try {
+            const res = await fetch(`/api/patients/${id}/urgency`, {
+                method: 'PUT',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({score: score})
+            });
+            if(res.ok) { showAlert('Urgency updated!'); fetchReport(); } 
+            else { showAlert(await res.text(), 'danger'); }
+        } catch(e) { showAlert(e.message, 'danger'); }
+    };
+
+    document.getElementById('hospitalForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const p = {
+            id: document.getElementById('hId').value,
+            name: document.getElementById('hName').value,
+            region: document.getElementById('hRegion').value,
+            latitude: parseFloat(document.getElementById('hLat').value),
+            longitude: parseFloat(document.getElementById('hLon').value),
+            hasHeliport: document.getElementById('hHasHeliport').checked
+        };
+        try {
+            const res = await fetch('/api/hospitals', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(p)});
+            if(res.ok) { showAlert('Hospital registered!'); e.target.reset(); fetchReport(); }
+            else { showAlert(await res.text(), 'danger'); }
+        } catch(e) { showAlert(e.message, 'danger'); }
+    };
+
+    document.getElementById('donorForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const p = {
+            id: document.getElementById('dId').value,
+            name: document.getElementById('dName').value,
+            bloodType: document.getElementById('dBlood').value,
+            region: document.getElementById('dRegion').value,
+            causeOfDeath: document.getElementById('dCause').value
+        };
+        try {
+            const res = await fetch('/api/donors', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(p)});
+            if(res.ok) { showAlert('Donor registered!'); e.target.reset(); fetchReport(); }
+            else { showAlert(await res.text(), 'danger'); }
+        } catch(e) { showAlert(e.message, 'danger'); }
+    };
+
+    document.getElementById('organForm').onsubmit = async (e) => {
+        e.preventDefault();
+        const orgType = document.getElementById('oType').value;
+        const orgId = document.getElementById('oId').value;
+        const p = {
+            id: orgId,
+            type: orgType,
+            donorId: document.getElementById('oDonorId').value,
+            originHospitalId: document.getElementById('oHospitalId').value
+        };
+        try {
+            // First extract
+            const res1 = await fetch('/api/organs', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(p)});
+            if(!res1.ok) { showAlert(await res1.text(), 'danger'); return; }
+            showAlert(`Organ ${orgId} extracted! Attempting match...`, 'info');
+            fetchReport();
+
+            // Then match
+            const p2 = { id: orgId, type: orgType };
+            const res2 = await fetch('/api/match', { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(p2)});
+            if(res2.ok) {
+                const match = await res2.json();
+                showAlert(`✅ Match Found! Patient: ${match.name} (${match.id}). Check report for transport logs!`, 'success');
+                fetchReport();
+            } else if (res2.status === 404) {
+                showAlert('No suitable match found currently.', 'warning');
+            } else {
+                showAlert(await res2.text(), 'danger');
+            }
+        } catch(e) { showAlert(e.message, 'danger'); }
+    };
+
+    // Load on start
+    fetchReport();
+</script>
+</body>
+</html>

@@ -1,0 +1,269 @@
+Registered Hospital: SMUGalati, 2026-03-23 15:25:12
+Registered Hospital: Central General, 2026-03-23 15:25:41
+Registered Hospital: Westside Memorial, 2026-03-23 15:25:41
+Registered Patient and added to waitlist: Alice Smith, 2026-03-23 15:25:41
+Registered Patient and added to waitlist: Bob Johnson, 2026-03-23 15:25:41
+Registered Patient and added to waitlist: Charlie Davis, 2026-03-23 15:25:41
+Generated System Report, 2026-03-23 15:25:51
+Registered Donor: Roland, 2026-03-23 15:26:21
+Extracted Organ: Kidney from Donor ID: 1, 2026-03-23 15:26:25
+Found Best Match for Organ ORG-1 -> Patient: P002, 2026-03-23 15:26:25
+Dispatched Transport 2fbcd7c9 to Destination Hospital for Organ ORG-1, 2026-03-23 15:26:25
+Completed Transplant Record: MATCH-1, 2026-03-23 15:26:25
+Registered Hospital: Test General, 2026-03-24 23:48:08
+Generated System Report, 2026-03-24 23:48:08
+Registered Patient and added to waitlist: Alice, 2026-03-24 23:48:08
+Registered Patient and added to waitlist: Bob, 2026-03-24 23:48:08
+Registered Patient and added to waitlist: Charlie, 2026-03-24 23:48:08
+Found Best Match for Organ ORG-1 -> Patient: P3, 2026-03-24 23:48:08
+Updated Urgency Score for Patient: Alice to 10, 2026-03-24 23:48:08
+Found Best Match for Organ ORG-2 -> Patient: P1, 2026-03-24 23:48:08
+Completed Transplant Record: MATCH-1, 2026-03-24 23:48:08
+Registered Hospital: Test General, 2026-03-24 23:49:23
+Generated System Report, 2026-03-24 23:49:23
+Registered Patient and added to waitlist: Alice, 2026-03-24 23:49:23
+Registered Patient and added to waitlist: Bob, 2026-03-24 23:49:23
+Registered Patient and added to waitlist: Charlie, 2026-03-24 23:49:23
+Found Best Match for Organ ORG-1 -> Patient: P3, 2026-03-24 23:49:23
+Updated Urgency Score for Patient: Alice to 10, 2026-03-24 23:49:23
+Found Best Match for Organ ORG-2 -> Patient: P1, 2026-03-24 23:49:23
+Completed Transplant Record: MATCH-1, 2026-03-24 23:49:23
+Generated System Report, 2026-03-25 00:01:56
+Generated System Report, 2026-03-25 00:02:17
+Generated System Report, 2026-03-25 00:02:18
+Generated System Report, 2026-03-25 00:02:18
+Generated System Report, 2026-03-25 00:02:18
+Generated System Report, 2026-03-25 00:02:18
+Generated System Report, 2026-03-25 00:06:58
+Generated System Report, 2026-03-25 20:43:53
+Registered Hospital: Test General, 2026-03-25 22:26:21
+Generated System Report, 2026-03-25 22:26:21
+Registered Patient and added to waitlist: Alice, 2026-03-25 22:26:21
+Registered Patient and added to waitlist: Bob, 2026-03-25 22:26:21
+Registered Patient and added to waitlist: Charlie, 2026-03-25 22:26:21
+Found Best Match for Organ ORG-1 -> Patient: P3, 2026-03-25 22:26:21
+Updated Urgency Score for Patient: Alice to 10, 2026-03-25 22:26:21
+Found Best Match for Organ ORG-2 -> Patient: P1, 2026-03-25 22:26:21
+Completed Transplant Record: MATCH-1, 2026-03-25 22:26:21
+Registered Hospital: Test General, 2026-03-25 22:33:57
+Generated System Report, 2026-03-25 22:33:57
+Registered Patient and added to waitlist: Alice, 2026-03-25 22:33:57
+Registered Patient and added to waitlist: Bob, 2026-03-25 22:33:57
+Registered Patient and added to waitlist: Charlie, 2026-03-25 22:33:57
+Found Best Match for Organ ORG-1 -> Patient: P3, 2026-03-25 22:33:57
+Updated Urgency Score for Patient: Alice to 10, 2026-03-25 22:33:57
+Found Best Match for Organ ORG-2 -> Patient: P1, 2026-03-25 22:33:57
+Registered Donor: Test Donor, 2026-03-25 22:33:57
+Extracted Organ: Heart from Donor ID: D1_TEST, 2026-03-25 22:33:57
+Calculated Viability for Organ ORG-3 -> Remaining Hours: 4, 2026-03-25 22:33:57
+Queried Patients for Region: North, 2026-03-25 22:33:57
+Dispatched Transport 8ee43576 to Dest Hosp for Organ ORG-3, 2026-03-25 22:33:57
+Completed Transplant Record: MATCH-1, 2026-03-25 22:33:57
+Generated System Report, 2026-03-25 22:36:43
+Generated System Report, 2026-03-25 22:36:45
+Generated System Report, 2026-03-25 22:36:46
+Generated System Report, 2026-03-25 22:36:46
+Registered Patient and added to waitlist: AlexTest, 2026-03-25 22:38:11
+Generated System Report, 2026-03-25 22:38:11
+Registered Hospital: Test1, 2026-03-25 22:39:14
+Generated System Report, 2026-03-25 22:39:14
+Registered Donor: Test2, 2026-03-25 22:40:16
+Generated System Report, 2026-03-25 22:40:16
+Extracted Organ: Kidney from Donor ID: 2, 2026-03-25 22:41:16
+Generated System Report, 2026-03-25 22:41:16
+Found Best Match for Organ O1 -> Patient: P004, 2026-03-25 22:41:16
+Dispatched Transport 5aed4226 to Dashboard Destination for Organ O1, 2026-03-25 22:41:16
+Completed Transplant Record: MR-API-1774471276869, 2026-03-25 22:41:16
+Calculated Viability for Organ O1 -> Remaining Hours: 36, 2026-03-25 22:41:16
+Generated System Report, 2026-03-25 22:41:16
+Generated System Report, 2026-03-25 22:42:37
+Generated System Report, 2026-03-25 22:42:37
+Updated Urgency Score for Patient: Charlie Davis to 9, 2026-03-25 22:43:33
+Generated System Report, 2026-03-25 22:43:33
+Registered Hospital: Central General, 2026-03-25 22:46:21
+Registered Hospital: Westside Memorial, 2026-03-25 22:46:21
+Registered Patient and added to waitlist: Alice Smith, 2026-03-25 22:46:21
+Registered Patient and added to waitlist: Bob Johnson, 2026-03-25 22:46:21
+Registered Patient and added to waitlist: Charlie Davis, 2026-03-25 22:46:21
+Generated System Report, 2026-04-01 14:47:43
+Registered Hospital: Test General, 2026-04-05 10:52:14
+Generated System Report, 2026-04-05 10:52:14
+Registered Patient and added to waitlist: Alice, 2026-04-05 10:52:14
+Registered Patient and added to waitlist: Bob, 2026-04-05 10:52:14
+Registered Patient and added to waitlist: Charlie, 2026-04-05 10:52:14
+Registered Donor: Test Donor, 2026-04-05 10:52:14
+Calculated Viability for Organ ORG-1 -> Remaining Hours: 6, 2026-04-05 10:52:14
+Found Best Match for Organ ORG-1 -> Patient: P3, 2026-04-05 10:52:14
+Updated Urgency Score for Patient: Alice to 10, 2026-04-05 10:52:14
+Registered Donor: Test Donor 2, 2026-04-05 10:52:14
+Calculated Viability for Organ ORG-2 -> Remaining Hours: 6, 2026-04-05 10:52:14
+Found Best Match for Organ ORG-2 -> Patient: P1, 2026-04-05 10:52:14
+Registered Donor: Test Donor, 2026-04-05 10:52:14
+Extracted Organ: Heart from Donor ID: D1_TEST, 2026-04-05 10:52:14
+Calculated Viability for Organ ORG-3 -> Remaining Hours: 4, 2026-04-05 10:52:14
+Queried Patients for Region: North, 2026-04-05 10:52:14
+Dispatched AMBULANCE Transport 06af931b to Dest Hosp for Organ ORG-3, 2026-04-05 10:52:14
+Completed Transplant Record: MATCH-1, 2026-04-05 10:52:14
+Registered Hospital: Test General, 2026-04-05 11:13:04
+Generated System Report, 2026-04-05 11:13:04
+Registered Patient and added to waitlist: Alice, 2026-04-05 11:13:04
+Registered Patient and added to waitlist: Bob, 2026-04-05 11:13:04
+Registered Patient and added to waitlist: Charlie, 2026-04-05 11:13:04
+Registered Donor: Test Donor, 2026-04-05 11:13:04
+Calculated Viability for Organ ORG-1 -> Remaining Hours: 6, 2026-04-05 11:13:04
+Found Best Match for Organ ORG-1 -> Patient: P3, 2026-04-05 11:13:04
+Updated Urgency Score for Patient: Alice to 10, 2026-04-05 11:13:04
+Registered Donor: Test Donor 2, 2026-04-05 11:13:04
+Calculated Viability for Organ ORG-2 -> Remaining Hours: 6, 2026-04-05 11:13:04
+Found Best Match for Organ ORG-2 -> Patient: P1, 2026-04-05 11:13:04
+Registered Donor: Test Donor, 2026-04-05 11:13:04
+Extracted Organ: Heart from Donor ID: D1_TEST, 2026-04-05 11:13:04
+Calculated Viability for Organ ORG-3 -> Remaining Hours: 4, 2026-04-05 11:13:04
+Queried Patients for Region: North, 2026-04-05 11:13:04
+Dispatched AMBULANCE Transport 87a9ece3 to Dest Hosp for Organ ORG-3, 2026-04-05 11:13:04
+Completed Transplant Record: MATCH-1, 2026-04-05 11:13:04
+Registered Hospital: Test General, 2026-04-05 11:16:07
+Generated System Report, 2026-04-05 11:16:07
+Registered Patient and added to waitlist: Alice, 2026-04-05 11:16:07
+Registered Patient and added to waitlist: Bob, 2026-04-05 11:16:07
+Registered Patient and added to waitlist: Charlie, 2026-04-05 11:16:07
+Registered Donor: Test Donor, 2026-04-05 11:16:07
+Calculated Viability for Organ ORG-1 -> Remaining Hours: 6, 2026-04-05 11:16:07
+Found Best Match for Organ ORG-1 -> Patient: P3, 2026-04-05 11:16:07
+Updated Urgency Score for Patient: Alice to 10, 2026-04-05 11:16:07
+Registered Donor: Test Donor 2, 2026-04-05 11:16:07
+Calculated Viability for Organ ORG-2 -> Remaining Hours: 6, 2026-04-05 11:16:07
+Found Best Match for Organ ORG-2 -> Patient: P1, 2026-04-05 11:16:07
+Registered Donor: Test Donor, 2026-04-05 11:16:07
+Extracted Organ: Heart from Donor ID: D1_TEST, 2026-04-05 11:16:07
+Calculated Viability for Organ ORG-3 -> Remaining Hours: 4, 2026-04-05 11:16:07
+Queried Patients for Region: North, 2026-04-05 11:16:07
+Dispatched AMBULANCE Transport c1ddeec1 to Dest Hosp for Organ ORG-3, 2026-04-05 11:16:07
+Completed Transplant Record: MATCH-1, 2026-04-05 11:16:07
+Registered Hospital: Origin Hosp, 2026-04-05 11:16:07
+Registered Hospital: Far Hosp, 2026-04-05 11:16:07
+Registered Hospital: Close Hosp, 2026-04-05 11:16:07
+Registered Patient and added to waitlist: Far Patient, 2026-04-05 11:16:07
+Registered Patient and added to waitlist: Close Patient, 2026-04-05 11:16:07
+Registered Donor: Univ Donor, 2026-04-05 11:16:07
+Calculated Viability for Organ ORG-4 -> Remaining Hours: 6, 2026-04-05 11:16:07
+Patient PFAR skipped due to transport time (25,2h) exceeding viability (6h), 2026-04-05 11:16:07
+Calculated Viability for Organ ORG-4 -> Remaining Hours: 6, 2026-04-05 11:16:07
+Found Best Match for Organ ORG-4 -> Patient: PCLOSE, 2026-04-05 11:16:07
+Registered Donor: A Plus Donor, 2026-04-05 11:16:07
+Registered Patient and added to waitlist: B Minus Patient, 2026-04-05 11:16:07
+Calculated Viability for Organ ORG-5 -> Remaining Hours: 6, 2026-04-05 11:16:07
+Patient PFAR skipped due to transport time (116,1h) exceeding viability (6h), 2026-04-05 11:16:07
+No Match Found for Organ ORG-5, 2026-04-05 11:16:07
+Registered Hospital: Test General, 2026-04-05 11:28:42
+Generated System Report, 2026-04-05 11:28:42
+Registered Patient and added to waitlist: Alice, 2026-04-05 11:28:42
+Registered Patient and added to waitlist: Bob, 2026-04-05 11:28:42
+Registered Patient and added to waitlist: Charlie, 2026-04-05 11:28:42
+Registered Donor: Test Donor, 2026-04-05 11:28:42
+Calculated Viability for Organ ORG-1 -> Remaining Hours: 6, 2026-04-05 11:28:42
+Found Best Match for Organ ORG-1 -> Patient: P3, 2026-04-05 11:28:42
+Updated Urgency Score for Patient: Alice to 10, 2026-04-05 11:28:42
+Registered Donor: Test Donor 2, 2026-04-05 11:28:42
+Calculated Viability for Organ ORG-2 -> Remaining Hours: 6, 2026-04-05 11:28:42
+Found Best Match for Organ ORG-2 -> Patient: P1, 2026-04-05 11:28:42
+Registered Donor: Test Donor, 2026-04-05 11:28:42
+Extracted Organ: Heart from Donor ID: D1_TEST, 2026-04-05 11:28:42
+Calculated Viability for Organ ORG-3 -> Remaining Hours: 4, 2026-04-05 11:28:42
+Queried Patients for Region: North, 2026-04-05 11:28:42
+Dispatched AMBULANCE Transport 02579f90 to Dest Hosp for Organ ORG-3, 2026-04-05 11:28:42
+Completed Transplant Record: MATCH-1, 2026-04-05 11:28:42
+Registered Hospital: Origin Hosp, 2026-04-05 11:28:42
+Registered Hospital: Far Hosp, 2026-04-05 11:28:42
+Registered Hospital: Close Hosp, 2026-04-05 11:28:42
+Registered Patient and added to waitlist: Far Patient, 2026-04-05 11:28:42
+Registered Patient and added to waitlist: Close Patient, 2026-04-05 11:28:42
+Registered Donor: Univ Donor, 2026-04-05 11:28:42
+Calculated Viability for Organ ORG-4 -> Remaining Hours: 6, 2026-04-05 11:28:42
+Patient PFAR skipped due to transport time (25,2h) exceeding viability (6h), 2026-04-05 11:28:42
+Calculated Viability for Organ ORG-4 -> Remaining Hours: 6, 2026-04-05 11:28:42
+Found Best Match for Organ ORG-4 -> Patient: PCLOSE, 2026-04-05 11:28:42
+Registered Donor: A Plus Donor, 2026-04-05 11:28:42
+Registered Patient and added to waitlist: B Minus Patient, 2026-04-05 11:28:42
+Calculated Viability for Organ ORG-5 -> Remaining Hours: 6, 2026-04-05 11:28:42
+Patient PFAR skipped due to transport time (116,1h) exceeding viability (6h), 2026-04-05 11:28:42
+No Match Found for Organ ORG-5, 2026-04-05 11:28:42
+System Reset, 2026-04-05 11:30:25
+Generated System Report, 2026-04-05 11:30:30
+Registered Hospital: Central General, 2026-04-05 11:30:41
+Registered Hospital: Westside Memorial, 2026-04-05 11:30:41
+Registered Hospital: St. Jude, 2026-04-05 11:30:41
+Registered Hospital: Mayo Clinic, 2026-04-05 11:30:41
+Registered Hospital: Johns Hopkins, 2026-04-05 11:30:41
+Registered Patient and added to waitlist: Alice Smith, 2026-04-05 11:30:41
+Registered Patient and added to waitlist: Bob Johnson, 2026-04-05 11:30:41
+Registered Patient and added to waitlist: Charlie Davis, 2026-04-05 11:30:41
+Registered Patient and added to waitlist: David Lee, 2026-04-05 11:30:41
+Registered Patient and added to waitlist: Emma Stone, 2026-04-05 11:30:41
+Registered Patient and added to waitlist: Frank Wright, 2026-04-05 11:30:41
+Registered Patient and added to waitlist: Grace Hopper, 2026-04-05 11:30:41
+Registered Hospital: Central General, 2026-04-05 11:32:00
+Registered Hospital: Westside Memorial, 2026-04-05 11:32:00
+Registered Hospital: St. Jude, 2026-04-05 11:32:00
+Registered Hospital: Mayo Clinic, 2026-04-05 11:32:00
+Registered Hospital: Johns Hopkins, 2026-04-05 11:32:00
+Registered Patient and added to waitlist: Alice Smith, 2026-04-05 11:32:00
+Registered Patient and added to waitlist: Bob Johnson, 2026-04-05 11:32:00
+Registered Patient and added to waitlist: Charlie Davis, 2026-04-05 11:32:00
+Registered Patient and added to waitlist: David Lee, 2026-04-05 11:32:00
+Registered Patient and added to waitlist: Emma Stone, 2026-04-05 11:32:00
+Registered Patient and added to waitlist: Frank Wright, 2026-04-05 11:32:00
+Registered Patient and added to waitlist: Grace Hopper, 2026-04-05 11:32:00
+Generated System Report, 2026-04-05 11:32:18
+Registered Donor: test_donor_1, 2026-04-05 11:33:35
+Extracted Organ: Kidney from Donor ID: 1, 2026-04-05 11:33:51
+Calculated Viability for Organ ORG-1 -> Remaining Hours: 36, 2026-04-05 11:33:51
+Found Best Match for Organ ORG-1 -> Patient: P006, 2026-04-05 11:33:51
+Dispatched AMBULANCE Transport ac8f8089 to Destination Hospital for Organ ORG-1, 2026-04-05 11:33:51
+Completed Transplant Record: MATCH-1, 2026-04-05 11:33:51
+Generated System Report, 2026-04-05 11:36:07
+Updated Urgency Score for Patient: Emma Stone to 10, 2026-04-05 11:36:28
+Registered Donor: test_donor_1, 2026-04-05 11:37:31
+System Reset, 2026-04-05 11:40:35
+Registered Hospital: Central General, 2026-04-05 11:40:39
+Registered Hospital: Westside Memorial, 2026-04-05 11:40:39
+Registered Hospital: St. Jude, 2026-04-05 11:40:39
+Registered Hospital: Mayo Clinic, 2026-04-05 11:40:39
+Registered Hospital: Johns Hopkins, 2026-04-05 11:40:39
+Registered Patient and added to waitlist: Alice Smith, 2026-04-05 11:40:39
+Registered Patient and added to waitlist: Bob Johnson, 2026-04-05 11:40:39
+Registered Patient and added to waitlist: Charlie Davis, 2026-04-05 11:40:39
+Registered Patient and added to waitlist: David Lee, 2026-04-05 11:40:39
+Registered Patient and added to waitlist: Emma Stone, 2026-04-05 11:40:39
+Registered Patient and added to waitlist: Frank Wright, 2026-04-05 11:40:39
+Registered Patient and added to waitlist: Grace Hopper, 2026-04-05 11:40:39
+Registered Donor: test_donor_1, 2026-04-05 11:44:56
+Extracted Organ: Kidney from Donor ID: 1, 2026-04-05 11:45:04
+Calculated Viability for Organ ORG-1775378704371 -> Remaining Hours: 36, 2026-04-05 11:45:04
+Patient P006 skipped due to transport time (41,4h) exceeding viability (36h), 2026-04-05 11:45:04
+Calculated Viability for Organ ORG-1775378704371 -> Remaining Hours: 36, 2026-04-05 11:45:04
+Patient P002 skipped due to transport time (41,4h) exceeding viability (36h), 2026-04-05 11:45:04
+No Match Found for Organ ORG-1775378704371, 2026-04-05 11:45:04
+Extracted Organ: Kidney from Donor ID: 1, 2026-04-05 11:45:52
+Calculated Viability for Organ ORG-1775378752670 -> Remaining Hours: 36, 2026-04-05 11:45:52
+Found Best Match for Organ ORG-1775378752670 -> Patient: P006, 2026-04-05 11:45:52
+Dispatched AMBULANCE Transport 6a9b4a2e to Destination Hospital for Organ ORG-1775378752670, 2026-04-05 11:45:52
+Completed Transplant Record: MATCH-1775378752705, 2026-04-05 11:45:52
+Updated Urgency Score for Patient: Emma Stone to 10, 2026-04-05 11:46:12
+Registered Donor: test_donor_2, 2026-04-05 11:46:57
+Extracted Organ: Heart from Donor ID: test_donor_2, 2026-04-05 11:47:12
+Calculated Viability for Organ ORG-1775378832155 -> Remaining Hours: 6, 2026-04-05 11:47:12
+Found Best Match for Organ ORG-1775378832155 -> Patient: P005, 2026-04-05 11:47:12
+Dispatched AMBULANCE Transport 9ce49ba5 to Destination Hospital for Organ ORG-1775378832155, 2026-04-05 11:47:12
+Completed Transplant Record: MATCH-1775378832169, 2026-04-05 11:47:12
+Registered Patient and added to waitlist: PAT_SOUTH, 2026-04-05 11:49:02
+Registered Donor: test_donor_3, 2026-04-05 11:49:38
+Extracted Organ: Heart from Donor ID: 3, 2026-04-05 11:49:48
+Calculated Viability for Organ ORG-1775378988726 -> Remaining Hours: 6, 2026-04-05 11:49:48
+Patient 1 skipped due to transport time (17,0h) exceeding viability (6h), 2026-04-05 11:49:48
+Calculated Viability for Organ ORG-1775378988726 -> Remaining Hours: 6, 2026-04-05 11:49:48
+Patient P003 skipped due to transport time (15,7h) exceeding viability (6h), 2026-04-05 11:49:48
+Calculated Viability for Organ ORG-1775378988726 -> Remaining Hours: 6, 2026-04-05 11:49:48
+Found Best Match for Organ ORG-1775378988726 -> Patient: P001, 2026-04-05 11:49:48
+Dispatched AMBULANCE Transport 4fc7a67d to Destination Hospital for Organ ORG-1775378988726, 2026-04-05 11:49:48
+Completed Transplant Record: MATCH-1775378988737, 2026-04-05 11:49:48
