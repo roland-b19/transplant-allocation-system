@@ -42,7 +42,7 @@ public class OrganDao {
     public void update(Organ organ) {
         String sql = "UPDATE organs SET donor_id = ?, organ_type = ?, origin_hospital_id = ?, extraction_timestamp = ? WHERE id = ?";
         try (Connection conn = dbManager.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            PreparedStatement pstmt = conn.prepareStatement(sql)) {
             
             pstmt.setString(1, organ.getDonorId());
             pstmt.setString(2, organ.getClass().getSimpleName());

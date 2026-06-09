@@ -37,7 +37,7 @@ public class HospitalDao {
     public void update(Hospital hospital) {
         String sql = "UPDATE hospitals SET name = ?, region = ?, latitude = ?, longitude = ?, has_heliport = ? WHERE id = ?";
         try (Connection conn = dbManager.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            PreparedStatement pstmt = conn.prepareStatement(sql)) {
             
             pstmt.setString(1, hospital.getName());
             pstmt.setString(2, hospital.getRegion());
@@ -55,7 +55,7 @@ public class HospitalDao {
     public void delete(String id) {
         String sql = "DELETE FROM hospitals WHERE id = ?";
         try (Connection conn = dbManager.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            PreparedStatement pstmt = conn.prepareStatement(sql)) {
             
             pstmt.setString(1, id);
             pstmt.executeUpdate();

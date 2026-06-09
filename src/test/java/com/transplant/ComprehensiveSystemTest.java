@@ -139,14 +139,14 @@ public class ComprehensiveSystemTest {
         TransportTeam team = service.dispatchTransport(organ, dest);
         assertNotNull(team, "Should assign a transport team");
 
-        // Complete the transplant for Bob (P2)
-        MatchRecord mockRecord = new MatchRecord("MATCH-1", "ORG-3", "P2", team.getId(), LocalDateTime.now(), MatchRecord.Status.IN_TRANSIT);
+        // Complete the transplant for Alice (P1) — she was matched with a Heart in test 3
+        MatchRecord mockRecord = new MatchRecord("MATCH-1", "ORG-3", "P1", team.getId(), LocalDateTime.now(), MatchRecord.Status.IN_TRANSIT);
         service.completeTransplant(mockRecord);
 
-        // Verify Delete operation (Bob should be removed from database)
+        // Verify Delete operation (Alice should be removed from database)
         PatientDao dao = new PatientDao();
-        boolean bobExists = dao.findAll().stream().anyMatch(p -> p.getId().equals("P2"));
-        assertFalse(bobExists, "Bob should be deleted from the system after a successful transplant");
+        boolean aliceExists = dao.findAll().stream().anyMatch(p -> p.getId().equals("P1"));
+        assertFalse(aliceExists, "Alice should be deleted from the system after a successful transplant");
     }
 
     @Test
@@ -190,14 +190,26 @@ public class ComprehensiveSystemTest {
         Donor donorA = new Donor("DA_PLUS", "A Plus Donor", "A+", "North", "Accident");
         service.registerDonor(donorA);
 
-        // Patient B- needs Heart
-        Patient patientB = new Patient("PB_MINUS", "B Minus Patient", "B-", "North", "Heart", 10, 10, "TEST-H1");
-        service.registerPatientAndWaitlist(patientB);
+        // Blood-COMPATIBLE patient (A+) — A+ donor can donate to A+ recipient
+        Patient compatiblePatient = new Patient("P_APLUS", "Compatible A+ Patient", "A+", "North", "Heart", 8, 5, "TEST-H1");
+        service.registerPatientAndWaitlist(compatiblePatient);
 
-        Organ org = new Heart("ORG-5", "DA_PLUS", "TEST-H1", LocalDateTime.now());
-        Patient match = service.findBestMatch(org);
+        // Blood-INCOMPATIBLE patient (B-) — A+ donor cannot donate to B- recipient (ABO mismatch)
+        Patient patientBMinus = new Patient("PB_MINUS", "B Minus Patient", "B-", "North", "Heart", 10, 10, "TEST-H1");
+        service.registerPatientAndWaitlist(patientBMinus);
 
-        assertNull(match, "Match should be null due to incompatible blood types (A+ to B-) even with same organ and region");
+        // PB_MINUS (urgency 10) is polled first but is blood-incompatible and skipped.
+        // P_APLUS (urgency 8) is blood-compatible and receives the organ.
+        Organ org5 = new Heart("ORG-5", "DA_PLUS", "TEST-H1", LocalDateTime.now());
+        Patient match = service.findBestMatch(org5);
+        assertNotNull(match, "A blood-compatible A+ patient should be matched");
+        assertEquals("P_APLUS", match.getId(), "A+ donor should match the A+ recipient and skip the blood-incompatible B- patient");
+
+        // With the compatible patient now matched, only blood-incompatible patients remain for this organ type.
+        // A second A+ heart should find no viable match.
+        Organ org6 = new Heart("ORG-6", "DA_PLUS", "TEST-H1", LocalDateTime.now());
+        Patient noMatch = service.findBestMatch(org6);
+        assertNull(noMatch, "No match should be found: all remaining heart patients are blood-incompatible with an A+ donor");
     }
 
     @Test

@@ -36,7 +36,7 @@ public class DonorDao {
     public void update(Donor donor) {
         String sql = "UPDATE donors SET name = ?, blood_type = ?, region = ?, cause_of_death = ? WHERE id = ?";
         try (Connection conn = dbManager.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            PreparedStatement pstmt = conn.prepareStatement(sql)) {
             
             pstmt.setString(1, donor.getName());
             pstmt.setString(2, donor.getBloodType());
@@ -53,7 +53,7 @@ public class DonorDao {
     public void delete(String id) {
         String sql = "DELETE FROM donors WHERE id = ?";
         try (Connection conn = dbManager.getConnection();
-             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            PreparedStatement pstmt = conn.prepareStatement(sql)) {
             
             pstmt.setString(1, id);
             pstmt.executeUpdate();

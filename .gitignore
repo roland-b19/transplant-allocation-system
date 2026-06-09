@@ -4,3 +4,5 @@ target/
 .DS_Store
 .idea/
 *.iml
+TESTING_GUIDE.md
+audit.csv
