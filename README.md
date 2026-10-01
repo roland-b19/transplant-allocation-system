@@ -77,3 +77,64 @@ Run automated testing using:
 ```bash
 mvn clean test
 ```
+
+
+Tasks roadmap
+
+10 Actions/Queries:
+
+1. Register a hospital in the system
+2. Register a patient and add them to the waiting list
+3. Register an organ donor
+4. Harvest an organ from a donor
+5. Find the best match between an available organ and a patient on the waiting list
+6. Dispatch a transport team to deliver the organ
+7. Complete a transplant and remove the patient from the system
+8. Calculate the remaining viability of a harvested organ
+9. Query the patient list by geographic region
+10. Update a patient's urgency score and reorder the waiting list
+
+10 Object Types:
+
+1. Person — abstract base class for people in the system
+2. Patient — patient on the waiting list for a transplant
+3. Donor — organ donor
+4. Hospital — hospital registered in the system with geographic coordinates
+5. Organ — abstract base class for available organs
+6. Heart — heart-type organ (6-hour viability)
+7. Liver — liver-type organ (12-hour viability)
+8. Kidney — kidney-type organ (36-hour viability)
+9. MatchRecord — record of a match between an organ and a patient
+10. TransportTeam — transport team (helicopter or ambulance) assigned to deliver the organ
+
+
+Collections - TransplantAllocationSystem
+
+
+Inheritance
+
+Person
+    - Patient
+    - Donor
+
+Organ
+    - Heart
+    - Liver
+    - Kidney
+
+
+Service class - TransplantAllocationSystem
+
+
+Main - cli/Main
+
+
+Database - file DB in transplant_system.db (sqlite)
+DatabaseConnectionManager - singleton (one single instance for the whole project)
+    - connection url
+    - schema initialization
+    - reset
+Select, insert, update, delete operations - DAO
+
+
+Audit - AuditLogger.java
