@@ -2,6 +2,9 @@ package com.transplant.repository;
 
 import com.transplant.model.Hospital;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -9,11 +12,17 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+@Repository
 public class HospitalDao {
     private final DatabaseConnectionManager dbManager;
 
     public HospitalDao() {
-        this.dbManager = DatabaseConnectionManager.getInstance();
+        this(DatabaseConnectionManager.getInstance());
+    }
+
+    @Autowired
+    public HospitalDao(DatabaseConnectionManager dbManager) {
+        this.dbManager = dbManager;
     }
 
     public void insert(Hospital hospital) {
