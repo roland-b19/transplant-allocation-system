@@ -4,11 +4,15 @@ import com.transplant.model.*;
 import com.transplant.repository.*;
 import com.transplant.util.AuditLogger;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.*;
 import java.util.stream.Collectors;
 
+@Service
 public class TransplantAllocationService {
     private final PriorityQueue<Patient> waitlist;
     private final HashMap<String, Hospital> hospitalCache;
@@ -20,13 +24,19 @@ public class TransplantAllocationService {
     private final AuditLogger auditLogger;
 
     public TransplantAllocationService() {
+        this(new HospitalDao(), new PatientDao(), new DonorDao(), new OrganDao());
+    }
+
+    @Autowired
+    public TransplantAllocationService(HospitalDao hospitalDao, PatientDao patientDao,
+                                       DonorDao donorDao, OrganDao organDao) {
         this.waitlist = new PriorityQueue<>();
         this.hospitalCache = new HashMap<>();
 
-        this.hospitalDao = new HospitalDao();
-        this.patientDao = new PatientDao();
-        this.donorDao = new DonorDao();
-        this.organDao = new OrganDao();
+        this.hospitalDao = hospitalDao;
+        this.patientDao = patientDao;
+        this.donorDao = donorDao;
+        this.organDao = organDao;
         this.auditLogger = AuditLogger.getInstance();
         
         loadInitialData();
@@ -75,6 +85,16 @@ public class TransplantAllocationService {
     public void extractOrgan(Organ organ) {
         organDao.insert(organ);
         auditLogger.logAction("Extracted Organ: " + organ.getClass().getSimpleName() + " from Donor ID: " + organ.getDonorId());
+    }
+
+    public Optional<Organ> findOrgan(String organId) {
+        return organDao.findAll().stream()
+                .filter(o -> o.getId().equals(organId))
+                .findFirst();
+    }
+
+    public List<Patient> getWaitlist() {
+        return waitlist.stream().sorted().collect(Collectors.toList());
     }
 
     // 5. findBestMatch

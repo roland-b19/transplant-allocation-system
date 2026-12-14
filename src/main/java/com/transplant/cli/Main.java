@@ -1,9 +1,10 @@
 package com.transplant.cli;
 
-import com.transplant.api.DashboardServer;
+import com.transplant.TransplantApplication;
 import com.transplant.model.*;
 import com.transplant.repository.DatabaseConnectionManager;
 import com.transplant.service.TransplantAllocationService;
+import org.springframework.boot.SpringApplication;
 
 import java.time.LocalDateTime;
 import java.util.Scanner;
@@ -13,10 +14,6 @@ public class Main {
     private static final Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
-        System.out.println("Initializing Database...");
-        DatabaseConnectionManager.getInstance().initializeSchema();
-        service = new TransplantAllocationService();
-
         System.out.println("Select Run Mode:");
         System.out.println("1. Command Line Interface (CLI)");
         System.out.println("2. Web Dashboard UI (Browser)");
@@ -25,11 +22,14 @@ public class Main {
 
         if ("2".equals(mode)) {
             System.out.println("Starting Enterprise Web Dashboard...");
-            DashboardServer server = new DashboardServer(service);
-            server.start(8080);
+            SpringApplication.run(TransplantApplication.class, args);
             System.out.println("Open http://localhost:8080 in your browser to interact safely.");
             return; // Exit CLI main loop if running Dashboard
         }
+
+        System.out.println("Initializing Database...");
+        DatabaseConnectionManager.getInstance().initializeSchema();
+        service = new TransplantAllocationService();
 
         boolean running = true;
         while (running) {

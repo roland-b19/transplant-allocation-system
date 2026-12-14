@@ -5,6 +5,9 @@ import com.transplant.model.Heart;
 import com.transplant.model.Kidney;
 import com.transplant.model.Liver;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Repository;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -14,12 +17,18 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
+@Repository
 public class OrganDao {
     private final DatabaseConnectionManager dbManager;
     private final DateTimeFormatter formatter = DateTimeFormatter.ISO_LOCAL_DATE_TIME;
 
     public OrganDao() {
-        this.dbManager = DatabaseConnectionManager.getInstance();
+        this(DatabaseConnectionManager.getInstance());
+    }
+
+    @Autowired
+    public OrganDao(DatabaseConnectionManager dbManager) {
+        this.dbManager = dbManager;
     }
 
     public void insert(Organ organ) {

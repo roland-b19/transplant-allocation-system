@@ -14,14 +14,14 @@ This system leverages a heavily augmented Priority Queue algorithm paired with H
 * **Smart Transport Mode Allocation**: Identifies whether to dispatch Helicopters (only if both origin/destination hospitals possess marked Heliports and distance >100km) or Ambulances (local or lack of heliport infrastructure).
 * **Strict Transport Time vs Viability Test**: Calculates simulated flight/drive hours against hard-coded Organ expiration lifespans (e.g. Heart = 6 hours, Kidney = 48 hours). If transit exceeds viability, the patient is gracefully skipped to prevent organ wastage!
 * **Universal Blood Rules**: Complies strictly with real biology (`O-` universal donor, `AB+` universal recipient, Rh factor validations).
-* **Dual Interactivity**: Run entirely via a terminal CLI for DevOps, or utilize a Javalin-backed Enterprise Web App Dashboard.
+* **Dual Interactivity**: Run entirely via a terminal CLI for DevOps, or use the Spring Boot web dashboard.
 
 ---
 
 ## Technology Stack
 - **Language**: Java 17
 - **Database**: SQLite
-- **Web API**: Javalin
+- **Web API**: Spring Boot (REST controllers)
 - **Dependencies Structure**: Maven (`pom.xml` handles all library dependencies, compilers, and test suites uniformly).
 - **Testing**: JUnit 5
 
@@ -31,14 +31,14 @@ This system leverages a heavily augmented Priority Queue algorithm paired with H
 
 ### 1. Ensure Dependencies
 Ensure you have `java`, `javac`, and `mvn` installed on your machine.
-Run `mvn clean install` to pull down standard dependencies like Javalin, SQLite JDBC drivers, and JUnit modules defined inside `pom.xml`.
+Run `mvn clean install` to pull down Spring Boot, the SQLite JDBC driver and the test libraries defined inside `pom.xml`.
 
 ### 2. Run the Application
 The application handles Schema generation automatically and spawns its own lightweight SQLite file-based database (`transplant_system.db`) within the project root.
 
 To execute the server:
 ```bash
-mvn compile exec:java -Dexec.mainClass="com.transplant.cli.Main"
+mvn spring-boot:run
 ```
 
 You will be prompted to select a Run Mode:
@@ -56,7 +56,7 @@ Regardless of whether you use the CLI or Dashboard, it is highly recommended to 
 
 ### Why is there a `pom.xml`?
 The `pom.xml` (Project Object Model) is the command center for Maven. It tells the Java compiler:
-1. Which dependencies to download from the internet to make the project work. Instead of manually installing `.jar` files for Javalin or SQLite drivers, Maven fetches them dynamically based on this file.
+1. Which dependencies to download from the internet to make the project work. Instead of manually installing `.jar` files for Spring Boot or SQLite drivers, Maven fetches them dynamically based on this file.
 2. What version of Java to compile against (we explicitly demand Java 17 natively).
 3. How to execute our testing suites when `mvn clean test` is called.
 
@@ -66,7 +66,7 @@ SQLite acts almost identically to standard heavy-weight SQL servers (like Postgr
 ### Why `src/main/java/com/transplant`?
 Java enforces rigid namespace scoping. Reverse-domain-naming (`com.someOrg.appname`) structures universally eliminate naming collisions if external libraries are brought in (For example, preventing our local `Patient` model from conflicting with a library using its own `Patient` structure).
 
-The source code itself lives isolated inside `src/main/java` while website frontends and assets are held distinctly within `src/main/resources/public/` so the Web Server (Javalin) can statically mount those files separately away from the application’s backend memory space.
+The source code itself lives isolated inside `src/main/java` while website frontends and assets are held distinctly within `src/main/resources/public/` so Spring Boot can serve those files separately away from the application’s backend memory space.
 
 ---
 
